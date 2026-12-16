@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonmoss Atelier — Spot the Difference</title>
+<meta name="description" content="A hand-drawn spot-the-difference hunt through seven moonlit little worlds. Find every difference before the moon-clock runs out.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="moon"></span><span class="sprout"></span></div>
+      <div class="brand-text">
+        <h1>Moonmoss Atelier</h1>
+        <p id="level-subtitle">Spot the difference · Level 1</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-live="polite">
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="hud-score">0</span></div>
+      <div class="stat combo" id="hud-combo-wrap"><span class="stat-label">Combo</span><span class="stat-value" id="hud-combo">×1</span></div>
+      <div class="stat"><span class="stat-label">Moon-clock</span><span class="stat-value" id="hud-time">2:30</span></div>
+    </div>
+    <nav class="top-actions" aria-label="Game actions">
+      <button id="btn-map" type="button" title="Level map">Map</button>
+      <button id="btn-help" type="button" title="How to play (H is hint, ? is help)">Help</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">Sound</button>
+    </nav>
+  </header>
+
+  <div id="time-track" aria-hidden="true"><div id="time-fill"></div><div id="time-spark"></div></div>
+
+  <main id="stage">
+    <section class="panel-card" id="panel-left-card">
+      <div class="panel-tag">Original</div>
+      <div class="panel-wrap" id="wrap-left">
+        <canvas id="scene-left" width="600" height="450"></canvas>
+        <canvas id="fx-left" width="600" height="450"></canvas>
+      </div>
+    </section>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <section class="panel-card" id="panel-right-card">
+      <div class="panel-tag alt">Altered twin</div>
+      <div class="panel-wrap" id="wrap-right">
+        <canvas id="scene-right" width="600" height="450"></canvas>
+        <canvas id="fx-right" width="600" height="450"></canvas>
+      </div>
+    </section>
+
+    <div id="overlay" class="hidden">
+      <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <h2 id="overlay-title">Welcome</h2>
+        <div id="overlay-body"></div>
+        <div id="overlay-actions"></div>
+      </div>
+    </div>
+    <div id="toast" class="hidden" role="status"></div>
+    <div id="floaters" aria-hidden="true"></div>
+  </main>
+
+  <footer id="bottombar">
+    <div id="counter-box">
+      <div id="counter-big"><span id="counter-left">6</span><span id="counter-word">LEFT</span></div>
+      <div id="counter-sub"><span id="counter-found">0 found</span><span id="counter-pips" aria-hidden="true"></span></div>
+    </div>
+    <p id="howto">Click a difference on <b>either picture</b>. Wrong clicks cost 5 seconds.</p>
+    <div class="bottom-actions">
+      <button id="btn-hint" type="button" class="primary">Hint <span id="hint-count">×3</span></button>
+      <button id="btn-lens" type="button" aria-pressed="false">Lens</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
